@@ -1,0 +1,19 @@
+# SkyNetSense - avvio: docker compose up -d --build
+services:
+  mongo:
+    image: mongo:7                 # se il container crasha subito (CPU vecchia senza AVX) metti mongo:4.4
+    restart: unless-stopped
+    volumes:
+      - ./dati_mongo:/data/db      # qui restano salvati i dati anche se ricrei il container
+    # niente "ports": il database lo vede solo l'app, non la rete di casa
+
+  app:
+    build: ./app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"                # porta del sito in LAN (sinistra = porta sul server)
+    environment:
+      - MONGO_URL=mongodb://mongo:27017   # "mongo" è il nome del servizio qui sopra
+      - API_KEY=${API_KEY}             # la prende dal file .env (non va su GitHub)
+    depends_on:
+      - mongo
