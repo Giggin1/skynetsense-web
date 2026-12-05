@@ -57,4 +57,4 @@ def ultime_letture():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)   # 0.0.0.0 = raggiungibile da fuori dal container
+    app.run(host="0.0.0.0", port=5001, debug=True)   # 5001 perché sul Mac la 5000 è di AirPlay
