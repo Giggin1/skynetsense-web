@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titolo %}Mappa · SkyNetSense{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">   <!-- stile della mappa Leaflet -->
+{% endblock %}
+
+{% block contenuto %}
+<section class="intro">
+  <h2>Qualità dell'aria in tempo reale</h2>
+  <p>Clicca su una stazione per vedere l'ultima lettura. Il colore indica il PM2.5.</p>
+</section>
+
+<div id="mappa"></div>   <!-- Leaflet disegna la mappa dentro questo div -->
+
+<ul class="legenda">
+  <li><span class="pallino buono"></span> PM2.5 fino a 15</li>      <!-- le soglie stanno in static/js/mappa.js -->
+  <li><span class="pallino medio"></span> da 15 a 35</li>
+  <li><span class="pallino alto"></span> oltre 35</li>
+  <li><span class="pallino nodati"></span> nessun dato</li>
+</ul>
+{% endblock %}
+
+{% block script %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/mappa.js') }}"></script>
+{% endblock %}

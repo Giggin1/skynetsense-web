@@ -2,3 +2,4 @@
 dati_mongo/
 __pycache__/
 .DS_Store
+.venv/
